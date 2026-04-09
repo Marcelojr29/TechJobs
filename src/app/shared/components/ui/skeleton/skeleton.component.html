@@ -1,0 +1,83 @@
+<div class="skeleton-wrapper">
+  <!-- Text Skeleton -->
+  <ng-container *ngIf="variant() === 'text'">
+    <div *ngFor="let i of getArray(count())"
+         class="skeleton skeleton-text"
+         [style.height]="height()"
+         [style.width]="width()">
+    </div>
+  </ng-container>
+
+  <!-- Card Skeleton -->
+  <ng-container *ngIf="variant() === 'card'">
+    <div *ngFor="let i of getArray(count())" class="skeleton skeleton-card">
+      <div class="skeleton-card-header"></div>
+      <div class="skeleton-card-content">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Table Skeleton -->
+  <ng-container *ngIf="variant() === 'table'">
+    <div class="skeleton skeleton-table">
+      <div class="skeleton-table-header">
+        <div class="skeleton-th" *ngFor="let col of getArray(4)"></div>
+      </div>
+      <div class="skeleton-table-body">
+        <div class="skeleton-row" *ngFor="let row of getArray(rows())">
+          <div class="skeleton-td" *ngFor="let col of getArray(4)"></div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Chart Skeleton -->
+  <ng-container *ngIf="variant() === 'chart'">
+    <div *ngFor="let i of getArray(count())" class="skeleton skeleton-chart">
+      <div class="skeleton-chart-header">
+        <div class="skeleton-line" style="width: 150px;"></div>
+        <div class="skeleton-line short" style="width: 100px;"></div>
+      </div>
+      <div class="skeleton-chart-body">
+        <div class="skeleton-bar" *ngFor="let bar of getArray(6)" [style.height.%]="getRandomHeight()"></div>
+      </div>
+      <div class="skeleton-chart-footer">
+        <div class="skeleton-legend" *ngFor="let leg of getArray(3)"></div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- List Skeleton -->
+  <ng-container *ngIf="variant() === 'list'">
+    <div class="skeleton skeleton-list">
+      <div class="skeleton-list-item" *ngFor="let item of getArray(rows())">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-list-content">
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Avatar Skeleton -->
+  <ng-container *ngIf="variant() === 'avatar'">
+    <div *ngFor="let i of getArray(count())"
+         class="skeleton skeleton-avatar"
+         [style.width]="width() || '40px'"
+         [style.height]="height() || '40px'">
+    </div>
+  </ng-container>
+
+  <!-- Button Skeleton -->
+  <ng-container *ngIf="variant() === 'button'">
+    <div *ngFor="let i of getArray(count())"
+         class="skeleton skeleton-button"
+         [style.width]="width() || '100px'"
+         [style.height]="height() || '40px'">
+    </div>
+  </ng-container>
+</div>

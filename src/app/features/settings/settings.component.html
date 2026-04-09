@@ -1,0 +1,14 @@
+<app-layout title="Configurações" subtitle="Personalize e configure o sistema">
+  @if (isLoading()) {
+    <div class="settings-grid">
+      @for (item of [1,2,3,4]; track item) {
+        <app-skeleton [variant]="'card'"></app-skeleton>
+      }
+    </div>
+  } @else {
+    <div class="settings-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Cards de configurações (perfil, notificações, segurança, etc) virão aqui...</p>
+    </div>
+  }
+</app-layout>

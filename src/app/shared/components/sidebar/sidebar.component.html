@@ -1,0 +1,31 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <lucide-icon [img]="Rocket" [size]="28"></lucide-icon>
+    <h2 class="title">{{ title }}</h2>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      *ngFor="let item of menuItems"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      class="nav-item"
+    >
+      <lucide-icon [img]="item.icon" [size]="20"></lucide-icon>
+      <span class="label">{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="avatar">{{ getUserInitials() }}</div>
+      <div class="user-details">
+        <p class="name">{{ getUserName() }}</p>
+        <p class="role">Administrator</p>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()" title="Sair">
+      <lucide-icon [img]="LogOut" [size]="18"></lucide-icon>
+    </button>
+  </div>
+</aside>

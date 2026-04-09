@@ -1,0 +1,11 @@
+<div class="card-stats" [ngStyle]="cardStyle()">
+  <div class="card-content">
+    <div class="card-icon" [ngStyle]="iconStyle()">
+      <lucide-icon *ngIf="icon()" [img]="icon()" [size]="32"></lucide-icon>
+    </div>
+    <div class="card-info">
+      <h3 class="card-title">{{ title() }}</h3>
+      <p class="card-value">{{ formattedValue() }}</p>
+    </div>
+  </div>
+</div>

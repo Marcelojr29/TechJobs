@@ -1,0 +1,19 @@
+<app-layout title="Meu Perfil" subtitle="Gerencie suas informações pessoais">
+  @if (isLoading()) {
+    <div class="profile-container">
+      <div class="profile-sidebar">
+        <app-skeleton [variant]="'avatar'"></app-skeleton>
+        <app-skeleton [variant]="'text'" [rows]="3"></app-skeleton>
+      </div>
+      <div class="profile-main">
+        <app-skeleton [variant]="'card'"></app-skeleton>
+        <app-skeleton [variant]="'card'"></app-skeleton>
+      </div>
+    </div>
+  } @else {
+    <div class="profile-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Formulário de perfil com avatar e informações pessoais virá aqui...</p>
+    </div>
+  }
+</app-layout>

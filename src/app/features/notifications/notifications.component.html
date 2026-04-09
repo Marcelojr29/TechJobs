@@ -1,0 +1,10 @@
+<app-layout title="Notificações" subtitle="Acompanhe todas as suas notificações">
+  @if (isLoading()) {
+    <app-skeleton [variant]="'list'" [rows]="8"></app-skeleton>
+  } @else {
+    <div class="notifications-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Lista de notificações virá aqui...</p>
+    </div>
+  }
+</app-layout>

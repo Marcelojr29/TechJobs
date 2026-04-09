@@ -1,0 +1,84 @@
+<app-layout [title]="currentTime() + ', ' + userName() + '!'" subtitle="Bem-vindo ao TechJobs - Seu painel de gestão de candidatos">
+
+  <!-- Welcome Section -->
+  <div class="home-container">
+
+    <!-- Quick Stats -->
+    <div class="quick-stats">
+      <h2 class="section-title">
+        <lucide-icon [img]="Zap" [size]="24"></lucide-icon>
+        Visão Rápida
+      </h2>
+      <div class="stats-grid">
+        <div
+          *ngFor="let stat of recentStats"
+          class="stat-card"
+          [style.border-left-color]="stat.color">
+          <div class="stat-icon" [style.color]="stat.color">
+            <lucide-icon [img]="stat.icon" [size]="28"></lucide-icon>
+          </div>
+          <div class="stat-content">
+            <p class="stat-label">{{ stat.label }}</p>
+            <h3 class="stat-value">{{ stat.value }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions-section">
+      <h2 class="section-title">
+        <lucide-icon [img]="Search" [size]="24"></lucide-icon>
+        Acesso Rápido
+      </h2>
+      <div class="actions-grid">
+        <button
+          *ngFor="let action of quickActions"
+          class="action-card"
+          (click)="navigateTo(action.route)">
+          <div class="action-icon" [style.background]="action.color">
+            <lucide-icon [img]="action.icon" [size]="32"></lucide-icon>
+          </div>
+          <div class="action-content">
+            <h3 class="action-title">{{ action.title }}</h3>
+            <p class="action-description">{{ action.description }}</p>
+          </div>
+          <div class="action-arrow">→</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Getting Started -->
+    <div class="getting-started">
+      <h2 class="section-title">
+        <lucide-icon [img]="FileText" [size]="24"></lucide-icon>
+        Primeiros Passos
+      </h2>
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Adicione Candidatos</h4>
+            <p>Cadastre novos candidatos no sistema através da página de candidatos</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Utilize Filtros</h4>
+            <p>Use filtros por cargo e status para encontrar candidatos rapidamente</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Acompanhe Métricas</h4>
+            <p>Monitore estatísticas e gráficos no dashboard analítico</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</app-layout>

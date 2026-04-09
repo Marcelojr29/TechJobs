@@ -1,0 +1,12 @@
+<div class="app-layout">
+  <app-sidebar></app-sidebar>
+  <div class="main-content">
+    <div class="page-header">
+      <h1>{{ title() }}</h1>
+      <p *ngIf="subtitle()">{{ subtitle() }}</p>
+    </div>
+    <div class="content">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

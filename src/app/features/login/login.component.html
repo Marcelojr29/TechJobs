@@ -1,0 +1,79 @@
+<div class="login-layout">
+  <!-- Left Panel - Branding -->
+  <div class="brand-panel">
+    <div class="brand-content">
+      <div class="logo">
+        <lucide-icon [img]="Rocket" [size]="48"></lucide-icon>
+        <h1>TechJobs</h1>
+      </div>
+      <h2>Encontre os melhores talentos em TI</h2>
+      <p>Plataforma completa de recrutamento e gestão de candidatos</p>
+
+      <div class="features">
+        <div class="feature">
+          <lucide-icon [img]="Check" [size]="20" class="feature-icon"></lucide-icon>
+          <span>Dashboard com métricas em tempo real</span>
+        </div>
+        <div class="feature">
+          <lucide-icon [img]="Check" [size]="20" class="feature-icon"></lucide-icon>
+          <span>Gestão completa de candidatos</span>
+        </div>
+        <div class="feature">
+          <lucide-icon [img]="Check" [size]="20" class="feature-icon"></lucide-icon>
+          <span>Filtros e busca avançada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel - Form -->
+  <div class="form-panel">
+    <div class="form-container">
+      <div class="form-header">
+        <h3>Bem-vindo de volta!</h3>
+        <p>Entre com suas credenciais para acessar o sistema</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        <ui-input
+          [(value)]="username"
+          label="Usuário"
+          placeholder="Digite seu usuário"
+          [lucideIcon]="User"
+          [required]="true"
+          type="text" />
+
+        <ui-input
+          [(value)]="password"
+          label="Senha"
+          placeholder="Digite sua senha"
+          [lucideIcon]="Lock"
+          [required]="true"
+          type="password" />
+
+        <div class="form-footer">
+          <label class="remember-me">
+            <input type="checkbox" />
+            <span>Lembrar-me</span>
+          </label>
+          <a href="#" class="forgot-password">Esqueceu a senha?</a>
+        </div>
+
+        <ui-button
+          type="submit"
+          [loading]="loading"
+          [fullWidth]="true"
+          variant="primary"
+          size="lg">
+          {{ loading ? 'Entrando...' : 'Entrar' }}
+        </ui-button>
+
+        <div class="demo-credentials">
+          <p><strong>Credenciais de demonstração:</strong></p>
+          <p>Usuário: <code>admin</code></p>
+          <p>Senha: <code>admin123</code></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

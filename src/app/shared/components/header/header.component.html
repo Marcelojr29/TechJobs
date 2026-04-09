@@ -1,0 +1,28 @@
+<header class="header" *ngIf="isAuthenticated()">
+  <div class="header-container">
+    <div class="logo">
+      <lucide-icon [img]="Rocket" [size]="24"></lucide-icon>
+      <h1>TechJobs</h1>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/dashboard"
+         [class.active]="isActive('/dashboard')"
+         class="nav-link">
+        <lucide-icon [img]="LayoutDashboard" [size]="18"></lucide-icon>
+        Dashboard
+      </a>
+      <a routerLink="/candidates"
+         [class.active]="isActive('/candidates')"
+         class="nav-link">
+        <lucide-icon [img]="Users" [size]="18"></lucide-icon>
+        Candidatos
+      </a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      <lucide-icon [img]="LogOut" [size]="18"></lucide-icon>
+      Sair
+    </button>
+  </div>
+</header>

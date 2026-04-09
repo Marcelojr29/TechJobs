@@ -1,0 +1,245 @@
+<app-layout title="Candidatos" subtitle="Gerencie todos os candidatos cadastrados na plataforma">
+
+  <!-- Loading State com Skeleton -->
+  <div *ngIf="loading$ | async">
+    <app-skeleton [variant]="'table'" [rows]="8"></app-skeleton>
+  </div>
+
+  <!-- Content -->
+  <ng-container *ngIf="!(loading$ | async)">
+    <div *ngIf="(candidates$ | async) as allCandidates" class="candidates-content">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrapper">
+          <ui-input
+            [(value)]="searchTerm"
+            (ngModelChange)="onSearchChange()"
+            placeholder="Buscar por nome ou cargo..."
+            [lucideIcon]="Search"
+            type="search" />
+        </div>
+
+        <div class="toolbar-actions">
+          <!-- Filtro de Cargos -->
+          <div class="filter-dropdown">
+            <button
+              class="filter-btn"
+              [class.active]="selectedRoles.length > 0"
+              (click)="showRoleFilter = !showRoleFilter">
+              <lucide-icon [img]="Filter" [size]="16"></lucide-icon>
+              Cargos
+              <span class="filter-badge" *ngIf="selectedRoles.length > 0">{{ selectedRoles.length }}</span>
+            </button>
+
+            <div class="filter-menu" *ngIf="showRoleFilter">
+              <div class="filter-menu-header">
+                <span>Filtrar por Cargo</span>
+                <button class="clear-btn" *ngIf="selectedRoles.length > 0" (click)="clearRoleFilter()">
+                  Limpar
+                </button>
+              </div>
+              <div class="filter-options">
+                <label
+                  *ngFor="let role of availableRoles"
+                  class="filter-option"
+                  [class.selected]="isRoleSelected(role)">
+                  <input
+                    type="checkbox"
+                    [checked]="isRoleSelected(role)"
+                    (change)="toggleRole(role)" />
+                  <span>{{ role }}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtro de Status -->
+          <div class="filter-dropdown">
+            <button
+              class="filter-btn"
+              [class.active]="selectedStatus !== 'all'"
+              (click)="showStatusFilter = !showStatusFilter">
+              <lucide-icon [img]="Filter" [size]="16"></lucide-icon>
+              Status
+              <span class="filter-badge" *ngIf="selectedStatus !== 'all'">1</span>
+            </button>
+
+            <div class="filter-menu" *ngIf="showStatusFilter">
+              <div class="filter-menu-header">
+                <span>Filtrar por Status</span>
+              </div>
+              <div class="filter-options">
+                <button
+                  class="status-option"
+                  [class.selected]="selectedStatus === 'all'"
+                  (click)="setStatusFilter('all')">
+                  Todos (ordenado)
+                </button>
+                <button
+                  class="status-option"
+                  [class.selected]="selectedStatus === Status.Pending"
+                  (click)="setStatusFilter(Status.Pending)">
+                  <ui-badge variant="warning">Pending</ui-badge>
+                </button>
+                <button
+                  class="status-option"
+                  [class.selected]="selectedStatus === Status.Approved"
+                  (click)="setStatusFilter(Status.Approved)">
+                  <ui-badge variant="success">Approved</ui-badge>
+                </button>
+                <button
+                  class="status-option"
+                  [class.selected]="selectedStatus === Status.Rejected"
+                  (click)="setStatusFilter(Status.Rejected)">
+                  <ui-badge variant="danger">Rejected</ui-badge>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão Limpar Filtros -->
+          <ui-button
+            variant="outline"
+            size="md"
+            *ngIf="getActiveFiltersCount() > 0"
+            (clicked)="clearFilters()">
+            Limpar Filtros ({{ getActiveFiltersCount() }})
+          </ui-button>
+
+          <ui-button variant="outline" size="md">
+            <lucide-icon [img]="Download" [size]="16"></lucide-icon>
+            Exportar
+          </ui-button>
+          <ui-button variant="primary" size="md">
+            <lucide-icon [img]="Plus" [size]="16"></lucide-icon>
+            Novo Candidato
+          </ui-button>
+        </div>
+      </div>
+
+      <!-- Aplica filtros e busca -->
+      <ng-container *ngIf="(allCandidates | filter:searchTerm) as searchedCandidates">
+        <ng-container *ngIf="getFilteredAndSortedCandidates(searchedCandidates) as filteredCandidates">
+
+          <!-- Sem resultados -->
+          <div class="empty-state" *ngIf="filteredCandidates.length === 0">
+            <lucide-icon [img]="Search" [size]="64" class="empty-icon"></lucide-icon>
+            <h3>Nenhum candidato encontrado</h3>
+            <p>Tente ajustar sua busca ou filtros</p>
+          </div>
+
+          <!-- Tabela -->
+          <div class="table-wrapper" *ngIf="filteredCandidates.length > 0">
+            <table class="candidates-table">
+              <thead>
+                <tr>
+                  <th class="col-id sortable" (click)="toggleSort('id')">
+                    <div class="th-content">
+                      <span>ID</span>
+                      <lucide-icon [img]="getSortIcon('id')" [size]="16"></lucide-icon>
+                    </div>
+                  </th>
+                  <th class="col-name sortable" (click)="toggleSort('name')">
+                    <div class="th-content">
+                      <span>Nome</span>
+                      <lucide-icon [img]="getSortIcon('name')" [size]="16"></lucide-icon>
+                    </div>
+                  </th>
+                  <th class="col-role sortable" (click)="toggleSort('role')">
+                    <div class="th-content">
+                      <span>Cargo</span>
+                      <lucide-icon [img]="getSortIcon('role')" [size]="16"></lucide-icon>
+                    </div>
+                  </th>
+                  <th class="col-status sortable" (click)="toggleSort('status')">
+                    <div class="th-content">
+                      <span>Status</span>
+                      <lucide-icon [img]="getSortIcon('status')" [size]="16"></lucide-icon>
+                    </div>
+                  </th>
+                  <th class="col-actions">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let candidate of getPaginatedCandidates(filteredCandidates); trackBy: trackById" class="table-row">
+                  <td class="col-id">
+                    <span class="id-badge">#{{ candidate.id }}</span>
+                  </td>
+                  <td class="col-name">
+                    <div class="name-cell">
+                      <div class="avatar">{{ candidate.name.charAt(0) }}</div>
+                      <span class="name">{{ candidate.name }}</span>
+                    </div>
+                  </td>
+                  <td class="col-role">
+                    <span class="role">{{ candidate.role }}</span>
+                  </td>
+                  <td class="col-status">
+                    <ui-badge [variant]="getStatusBadgeVariant(candidate.status)">
+                      {{ candidate.status }}
+                    </ui-badge>
+                  </td>
+                  <td class="col-actions">
+                    <div class="actions">
+                      <button class="action-btn view" title="Visualizar">
+                        <lucide-icon [img]="Eye" [size]="16"></lucide-icon>
+                      </button>
+                      <button class="action-btn edit" title="Editar">
+                        <lucide-icon [img]="Pencil" [size]="16"></lucide-icon>
+                      </button>
+                      <button class="action-btn delete" title="Excluir">
+                        <lucide-icon [img]="Trash2" [size]="16"></lucide-icon>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Paginação -->
+            <div class="pagination-wrapper" *ngIf="getTotalPages(filteredCandidates) > 1">
+              <div class="pagination-info">
+                Exibindo {{ (currentPage - 1) * itemsPerPage + 1 }} -
+                {{ Math.min(currentPage * itemsPerPage, filteredCandidates.length) }}
+                de {{ filteredCandidates.length }} candidatos
+              </div>
+
+              <div class="pagination">
+                <ui-button
+                  variant="outline"
+                  size="sm"
+                  [disabled]="currentPage === 1"
+                  (clicked)="goToPage(currentPage - 1, getTotalPages(filteredCandidates))">
+                  <lucide-icon [img]="ChevronLeft" [size]="16"></lucide-icon>
+                  Anterior
+                </ui-button>
+
+                <div class="pagination-numbers">
+                  <button
+                    *ngFor="let page of getPageNumbers(getTotalPages(filteredCandidates))"
+                    class="page-number"
+                    [class.active]="page === currentPage"
+                    (click)="goToPage(page, getTotalPages(filteredCandidates))">
+                    {{ page }}
+                  </button>
+                </div>
+
+                <ui-button
+                  variant="outline"
+                  size="sm"
+                  [disabled]="currentPage === getTotalPages(filteredCandidates)"
+                  (clicked)="goToPage(currentPage + 1, getTotalPages(filteredCandidates))">
+                  Próximo
+                  <lucide-icon [img]="ChevronRight" [size]="16"></lucide-icon>
+                </ui-button>
+              </div>
+            </div>
+          </div>
+
+        </ng-container>
+      </ng-container>
+    </div>
+  </ng-container>
+
+</app-layout>

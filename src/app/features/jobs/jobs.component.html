@@ -1,0 +1,10 @@
+<app-layout title="Vagas" subtitle="Gerencie todas as vagas disponíveis">
+  @if (isLoading()) {
+    <app-skeleton [variant]="'table'" [rows]="10"></app-skeleton>
+  } @else {
+    <div class="jobs-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Conteúdo da listagem de vagas virá aqui...</p>
+    </div>
+  }
+</app-layout>

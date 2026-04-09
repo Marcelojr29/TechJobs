@@ -1,0 +1,14 @@
+<app-layout title="Empresas" subtitle="Visualize e gerencie empresas parceiras">
+  @if (isLoading()) {
+    <div class="companies-grid">
+      @for (item of [1,2,3,4,5,6]; track item) {
+        <app-skeleton [variant]="'card'"></app-skeleton>
+      }
+    </div>
+  } @else {
+    <div class="companies-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Grid de cards de empresas virá aqui...</p>
+    </div>
+  }
+</app-layout>

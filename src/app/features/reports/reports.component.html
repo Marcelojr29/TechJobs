@@ -1,0 +1,22 @@
+<app-layout title="Relatórios" subtitle="Analytics e métricas do sistema">
+  @if (isLoading()) {
+    <div class="reports-grid">
+      <!-- Skeleton para cards de métricas -->
+      @for (item of [1,2,3,4]; track item) {
+        <app-skeleton [variant]="'card'"></app-skeleton>
+      }
+    </div>
+
+    <div class="charts-section">
+      <!-- Skeleton para gráficos -->
+      @for (chart of [1,2]; track chart) {
+        <app-skeleton [variant]="'chart'"></app-skeleton>
+      }
+    </div>
+  } @else {
+    <div class="reports-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Dashboard de analytics com charts e métricas virá aqui...</p>
+    </div>
+  }
+</app-layout>

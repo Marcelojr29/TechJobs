@@ -1,0 +1,10 @@
+<app-layout title="Entrevistas" subtitle="Gerencie e acompanhe suas entrevistas">
+  @if (isLoading()) {
+    <app-skeleton [variant]="'table'" [rows]="8"></app-skeleton>
+  } @else {
+    <div class="interviews-content">
+      <!-- Conteúdo será implementado posteriormente -->
+      <p>Calendário e lista de entrevistas virá aqui...</p>
+    </div>
+  }
+</app-layout>

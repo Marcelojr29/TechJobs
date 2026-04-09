@@ -1,0 +1,30 @@
+<div class="input-wrapper">
+  <label *ngIf="label()" [for]="id()" class="label">
+    {{ label() }}
+    <span *ngIf="required()" class="required">*</span>
+  </label>
+
+  <div class="input-container" [class.error]="error()">
+    <span *ngIf="icon()" class="icon">{{ icon() }}</span>
+    <lucide-icon
+      *ngIf="lucideIcon()"
+      [img]="lucideIcon()"
+      [size]="18"
+      class="lucide-icon"
+    ></lucide-icon>
+
+    <input
+      [id]="id()"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [required]="required()"
+      [(ngModel)]="value"
+      (blur)="onBlur()"
+      [class]="getInputClasses()"
+    />
+  </div>
+
+  <p *ngIf="error()" class="error-message">{{ error() }}</p>
+  <p *ngIf="hint() && !error()" class="hint">{{ hint() }}</p>
+</div>

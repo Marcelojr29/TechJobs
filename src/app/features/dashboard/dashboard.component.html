@@ -1,0 +1,136 @@
+<app-layout title="Dashboard" subtitle="Visão geral das métricas de candidatos">
+
+  <!-- Loading State com Skeleton -->
+  <div *ngIf="loading()" class="dashboard-content">
+    <!-- Cards Skeleton -->
+    <div class="metrics-grid">
+      <app-skeleton [variant]="'card'" [count]="4"></app-skeleton>
+    </div>
+
+    <!-- Charts Skeleton -->
+    <div class="charts-grid">
+      <app-skeleton [variant]="'chart'"></app-skeleton>
+      <app-skeleton [variant]="'chart'"></app-skeleton>
+    </div>
+
+    <!-- Activity List Skeleton -->
+    <app-skeleton [variant]="'list'" [rows]="5"></app-skeleton>
+  </div>
+
+  <div *ngIf="!loading()" class="dashboard-content">
+
+    <!-- KPI Cards -->
+    <div class="metrics-grid">
+      <app-card-stats
+        *ngFor="let metric of metrics()"
+        [title]="metric.title"
+        [value]="metric.value"
+        [icon]="metric.icon"
+        [color]="metric.color">
+      </app-card-stats>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+
+      <!-- Bar Chart - Candidatos por Mês -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>
+            <lucide-icon [img]="TrendingUp" [size]="20"></lucide-icon>
+            Candidatos por Mês
+          </h3>
+          <p>Últimos 6 meses</p>
+        </div>
+        <div class="bar-chart">
+          <div
+            *ngFor="let item of candidatesPerMonth()"
+            class="bar-item">
+            <div class="bar-wrapper">
+              <div
+                class="bar"
+                [style.height.%]="getBarHeight(item.value, 30)"
+                [title]="item.value + ' candidatos'">
+                <span class="bar-value">{{ item.value }}</span>
+              </div>
+            </div>
+            <span class="bar-label">{{ item.month }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Distribution -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>
+            <lucide-icon [img]="Target" [size]="20"></lucide-icon>
+            Distribuição por Status
+          </h3>
+          <p>Total de 150 candidatos</p>
+        </div>
+        <div class="status-chart">
+          <div
+            *ngFor="let item of statusDistribution()"
+            class="status-item">
+            <div class="status-bar-wrapper">
+              <div class="status-info">
+                <span class="status-label">{{ item.status }}</span>
+                <span class="status-value">{{ item.value }} ({{ getPercentage(item.value, 150) }}%)</span>
+              </div>
+              <div class="status-bar-bg">
+                <div
+                  class="status-bar"
+                  [style.width.%]="getPercentage(item.value, 150)"
+                  [style.background]="item.color">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="activity-card">
+      <div class="chart-header">
+        <h3>
+          <lucide-icon [img]="ClipboardList" [size]="20"></lucide-icon>
+          Atividades Recentes
+        </h3>
+        <a href="#" class="view-all">Ver todas</a>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon approved">
+            <lucide-icon [img]="Check" [size]="18"></lucide-icon>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text"><strong>Ana Silva</strong> foi aprovada</p>
+            <p class="activity-time">Há 2 horas</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon pending">
+            <lucide-icon [img]="Clock" [size]="18"></lucide-icon>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text"><strong>Bruno Santos</strong> está em análise</p>
+            <p class="activity-time">Há 4 horas</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon new">
+            <lucide-icon [img]="Sparkles" [size]="18"></lucide-icon>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Novo candidato <strong>Carlos Oliveira</strong> cadastrado</p>
+            <p class="activity-time">Há 6 horas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</app-layout>

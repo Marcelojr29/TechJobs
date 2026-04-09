@@ -1,0 +1,13 @@
+<div class="toaster">
+  <div
+    *ngFor="let toast of toastService.toasts$()"
+    [class]="getToastClasses(toast.type)"
+    [@slideIn]
+  >
+    <div class="icon">
+      <lucide-icon [img]="getIcon(toast.type)" [size]="20"></lucide-icon>
+    </div>
+    <p class="message">{{ toast.message }}</p>
+    <button class="close-btn" (click)="toastService.remove(toast.id)">×</button>
+  </div>
+</div>
